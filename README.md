@@ -52,6 +52,31 @@ make analysis-pack             # writes data/exports/pack_YYYYMMDD/
 Each stage is idempotent and resumable. Raw API responses land in `data/raw/`
 before parsing; the DB is rebuildable from `data/raw/` alone.
 
+## Analysis layer
+
+Heavy plotting / modeling deps are opt-in:
+
+```bash
+make analysis-install          # matplotlib + seaborn + sklearn + statsmodels + jupyterlab
+make pack-mock                 # build a synthetic pack from smoke fixtures (no scraping)
+make notebook                  # opens notebooks/ in jupyterlab
+```
+
+`src/steam_xling/analysis/` provides the building blocks referenced in
+`ANALYSIS_PLAN.md`:
+
+| Module | What it does |
+|---|---|
+| `wide.py` | `load_pack()`, `build_wide_table()` — Phase 0 canonical table |
+| `metrics.py` | `bootstrap_median_ci`, `log_odds_ratio`, `ppp_burden`, `CN_DISPOSABLE_INCOME_YUAN` |
+| `bursts.py` | Phase 8 rolling-z burst detection |
+| `trajectories.py` | Phase 6 k-means clustering of per-window gap trajectories |
+| `plots.py` | F1 yearly-gap, F2 language scatter, F3 Tier-1 forest, F6 trajectory centroids, F7 topic log-ratio, F8 burst timeline |
+| `manual_codes.py` | Loader for `data/manual_codes_tier1.csv` (template at `templates/`) |
+
+The starter notebook `notebooks/01_sanity_check.ipynb` produces the three
+def-of-done outputs in SPEC §11 #3.
+
 ## Testing
 
 ```bash

@@ -35,6 +35,15 @@ dev = [
     "pre-commit>=3.7",
     "types-beautifulsoup4",
 ]
+analysis = [
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "scikit-learn>=1.4",
+    "statsmodels>=0.14",
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "jupyterlab>=4.0",
+]
 
 [project.scripts]
 steam-xling = "steam_xling.cli:app"
@@ -57,7 +66,18 @@ warn_unused_ignores = true
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["polars.*", "pyarrow.*", "responses.*"]
+module = [
+    "polars.*",
+    "pyarrow.*",
+    "responses.*",
+    "matplotlib.*",
+    "seaborn.*",
+    "sklearn.*",
+    "statsmodels.*",
+    "numpy.*",
+    "pandas.*",
+    "bertopic.*",
+]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

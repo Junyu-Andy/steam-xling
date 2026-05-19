@@ -1,8 +1,8 @@
-.PHONY: help install dev-install lint typecheck test smoke \
+.PHONY: help install dev-install analysis-install lint typecheck test smoke \
         discover-tier1 discover-tier2 \
         scrape-tier1 scrape-tier2-light scrape-tier2-full \
         enrich enrich-appdetails enrich-igdb enrich-opencritic enrich-survey \
-        analysis-pack clean-data
+        analysis-pack pack-mock notebook clean-data
 
 PY := python
 
@@ -76,6 +76,15 @@ enrich-survey:
 
 analysis-pack:
 	$(PY) -m steam_xling.cli pack
+
+pack-mock:
+	$(PY) scripts/build_mock_pack.py
+
+analysis-install:
+	$(PY) -m pip install -e .[analysis]
+
+notebook:
+	jupyter lab notebooks/
 
 clean-data:
 	@echo "Refusing. Remove data/ manually if you really mean it."
